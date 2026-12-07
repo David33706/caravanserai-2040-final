@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Gate · Caravanserai 2040: A Night of Many Doors</title>
+    <meta name="description" content="A non-linear story set in a Silk Road inn in Bukhara, in 2040. Wander the rooms in any order, collect a thread in each, and weave a pattern of your own.">
+    <link rel="stylesheet" href="css/shared.css">
+    <link rel="stylesheet" href="css/rooms.css">
+    <script src="js/threads.js"></script>
+    <script src="js/sound.js" defer></script>
+</head>
+
+<body class="gate" data-sound="gate">
+    <a class="skip-link" href="#top">Skip to content</a>
+
+    <nav class="route" aria-label="Rooms of the Caravanserai">
+        <a class="route-name" href="index.html">Caravanserai<span>2040</span></a>
+        <ol>
+            <li><a href="index.html" aria-current="page"><span class="bi" lang="en">Gate</span><span class="bi" lang="uz">Darvoza</span></a></li>
+            <li><a href="courtyard.html"><span class="bi" lang="en">Courtyard</span><span class="bi" lang="uz">Hovli</span></a></li>
+            <li><a href="loom.html"><span class="bi" lang="en">Loom</span><span class="bi" lang="uz">To‘quv</span></a></li>
+            <li><a href="dye.html"><span class="bi" lang="en">Dye</span><span class="bi" lang="uz">Bo‘yoq</span></a></li>
+            <li><a href="dasturxon.html">Dasturxon</a></li>
+            <li><a href="map.html"><span class="bi" lang="en">Map</span><span class="bi" lang="uz">Xarita</span></a></li>
+            <li><a href="weave.html"><span class="bi" lang="en">Weave</span><span class="bi" lang="uz">To‘qish</span></a></li>
+            <li><a href="vision.html"><span class="bi" lang="en">Where it began</span><span class="bi" lang="uz">Boshlanishi</span></a></li>
+        </ol>
+    </nav>
+
+    <header id="top" class="room-head">
+        <div class="text">
+            <p class="eyebrow">
+                <span class="bi" lang="en">Bukhara · online · a night in 2040</span>
+                <span class="bi" lang="uz">Buxoro · internet · 2040-yilning bir kechasi</span>
+            </p>
+            <h1>
+                <span class="bi" lang="en">A Night of Many Doors</span>
+                <span class="bi" lang="uz">Ko‘p eshikli tun</span>
+            </h1>
+            <p class="lede bi" lang="en">
+                It is late, and the caravanserai is still open. For centuries inns like this were where the
+                Silk Road rested: a gate, a courtyard, and rooms all around it. In 2040 this one stands in
+                Bukhara and online at the same time. Makers, elders and travelers keep what they know here,
+                and an AI apprentice lives here too. It may learn only what it is given, and it always says
+                who taught it.
+            </p>
+            <p class="lede bi" lang="uz">
+                Kech bo‘ldi, lekin karvonsaroy hali ham ochiq. Asrlar davomida bunday saroylar Ipak yo‘lining
+                dam olish joyi bo‘lgan: darvoza, hovli va uning atrofidagi xonalar. 2040-yilda bu saroy bir
+                vaqtning o‘zida ham Buxoroda, ham internetda turibdi. Hunarmandlar, keksalar va yo‘lovchilar
+                bilganlarini shu yerda saqlaydi. Bu yerda sun’iy intellekt shogird ham yashaydi: u faqat
+                o‘ziga berilgan narsani o‘rganadi va har doim kim o‘rgatganini aytadi.
+            </p>
+
+            <ol class="how" aria-label="How this place works">
+                <li>
+                    <span class="bi" lang="en">There is no right order. Walk into any room from the courtyard.</span>
+                    <span class="bi" lang="uz">To‘g‘ri tartib yo‘q. Hovlidan istalgan xonaga kiring.</span>
+                </li>
+                <li>
+                    <span class="bi" lang="en">Every room gives you one thread to carry.</span>
+                    <span class="bi" lang="uz">Har bir xona sizga bitta ip beradi.</span>
+                </li>
+                <li>
+                    <span class="bi" lang="en">At the loom, your threads are woven into a pattern that only your path could make.</span>
+                    <span class="bi" lang="uz">Dastgohda iplaringiz faqat sizning yo‘lingiz yarata oladigan naqshga to‘qiladi.</span>
+                </li>
+            </ol>
+
+            <div class="settings">
+                <fieldset>
+                    <legend><span class="bi" lang="en">Language</span><span class="bi" lang="uz">Til</span></legend>
+                    <button class="btn" type="button" data-set-lang="en" aria-pressed="true" lang="en">English</button>
+                    <button class="btn" type="button" data-set-lang="uz" aria-pressed="false" lang="uz">O‘zbekcha</button>
+                </fieldset>
+                <fieldset>
+                    <legend><span class="bi" lang="en">Sound</span><span class="bi" lang="uz">Ovoz</span></legend>
+                    <button class="btn" type="button" data-sound-toggle="on" aria-pressed="false">
+                        <span class="bi" lang="en">Sound on</span><span class="bi" lang="uz">Ovozni yoqish</span>
+                    </button>
+                    <button class="btn" type="button" data-sound-toggle="off" aria-pressed="true">
+                        <span class="bi" lang="en">Stay quiet</span><span class="bi" lang="uz">Jimlik</span>
+                    </button>
+                </fieldset>
+            </div>
+            <p class="small" style="color: rgba(246,239,226,.7)">
+                <span class="bi" lang="en">Every sound is made live by your browser. Nothing is recorded, and there are no voices.</span>
+                <span class="bi" lang="uz">Barcha ovozlar brauzeringizda shu zahoti yaratiladi. Hech narsa yozib olinmagan, ovozli nutq yo‘q.</span>
+            </p>
+
+            <div class="btn-row">
+                <a class="btn go" href="courtyard.html">
+                    <span class="bi" lang="en">Step inside</span><span class="bi" lang="uz">Ichkariga kiring</span>
+                    <span aria-hidden="true">→</span>
+                </a>
+            </div>
+        </div>
+
+        <figure class="doorway">
+            <img src="assets/images/bahouddin-gate.jpg" width="1200" height="1043"
+                alt="Tall carved wooden double doors, painted red and framed in green, standing slightly open in a white plaster wall.">
+            <figcaption>
+                <span class="bi" lang="en">Carved gates at Bahouddin, near Bukhara. Photograph by Sergei Prokudin-Gorsky, c. 1905–1915.</span>
+                <span class="bi" lang="uz">Buxoro yaqinidagi Bahouddin darvozalari. Surat: Sergey Prokudin-Gorskiy, taxm. 1905–1915.</span>
+            </figcaption>
+        </figure>
+    </header>
+
+    <footer class="site-foot">
+        <p><strong>Caravanserai 2040: A Night of Many Doors</strong> · a non-linear story by Dovudxon Tojiyev · MEDIART 213, Fall 2026.</p>
+        <p>The people in this future are imagined. The photographs and textiles are real; every source is listed in <a href="vision.html#credits">Where it began</a>.</p>
+    </footer>
+</body>
+
+</html>

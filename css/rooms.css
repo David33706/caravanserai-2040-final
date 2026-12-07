@@ -1,0 +1,1096 @@
+/* ---------------------------------------------------------------
+   ROOMS: layout for the final project, on top of shared.css.
+   Museum rule: one thing at a time, a lot of empty space, a short
+   label, and big changes in scale. No card grids.
+   --------------------------------------------------------------- */
+
+:root {
+    --night: #15122b;      /* courtyard at night */
+    --line: rgba(31, 27, 61, 0.18);
+}
+
+body {
+    padding-left: 32px;    /* room for the silk strip */
+}
+
+main {
+    display: block;
+}
+
+/* ---------- Language: show only the chosen language ----------
+   Text that exists in both languages is written twice, with lang="en"
+   and lang="uz". The Gate sets data-lang on <html>. */
+
+html[data-lang="en"] .bi[lang="uz"],
+html[data-lang="uz"] .bi[lang="en"] {
+    display: none;
+}
+
+html:not([data-lang]) .bi[lang="uz"] {
+    display: none;
+}
+
+
+/* ---------- Type ---------- */
+
+h1,
+h2,
+h3 {
+    color: var(--indigo);
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    line-height: 1.05;
+}
+
+h1 {
+    font-size: clamp(3rem, 9vw, 7.5rem);
+    font-style: italic;
+}
+
+h2 {
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+}
+
+h3 {
+    font-size: 1.8rem;
+}
+
+.eyebrow {
+    color: var(--madder);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+}
+
+.lede {
+    max-width: 38rem;
+    font-size: 1.2rem;
+}
+
+.small {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* ---------- Room header: text on one side, arched photo on the other ---------- */
+
+.room-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 3rem 5vw;
+    min-height: 82vh;
+    padding: 5rem max(6vw, (100% - 72rem) / 2) 4rem;
+}
+
+.room-head > .text {
+    flex: 1 1 26rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.doorway {
+    flex: 0 1 24rem;
+    margin-inline: auto;
+}
+
+.doorway img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 12rem 12rem 0 0;
+    box-shadow: var(--shadow-card);
+}
+
+.doorway figcaption,
+figcaption {
+    margin-top: 0.6rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+/* a plain section of a room */
+.room {
+    padding: 5rem max(6vw, (100% - 64rem) / 2);
+}
+
+.room > * + * {
+    margin-top: 1.25rem;
+}
+
+.section-intro {
+    max-width: 40rem;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.4rem;
+    border: 2px solid var(--indigo);
+    border-radius: 999px;
+    background: var(--indigo);
+    color: var(--paper);
+    font: 600 0.95rem/1.2 'Manrope', sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, translate 0.2s;
+}
+
+.btn:hover {
+    background: var(--madder);
+    border-color: var(--madder);
+}
+
+.btn.ghost {
+    background: transparent;
+    color: var(--indigo);
+}
+
+.btn.ghost:hover {
+    background: var(--indigo);
+    color: var(--paper);
+}
+
+.btn[aria-pressed="true"] {
+    background: var(--saffron);
+    border-color: var(--saffron);
+    color: var(--indigo);
+}
+
+.btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+
+/* ---------- Thread: what each room gives you ---------- */
+
+.thread-gift {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem 3rem;
+    margin: 2rem max(6vw, (100% - 64rem) / 2) 4rem;
+    padding: 2rem 2.5rem;
+    border-left: 6px solid var(--saffron);
+    background: #fff;
+    box-shadow: var(--shadow-card);
+}
+
+.thread-gift .swatch {
+    flex: 0 0 auto;
+    width: 14px;
+    height: 7rem;
+    border-radius: 7px;
+    background: var(--thread, var(--madder));
+    box-shadow: inset -3px 0 0 rgba(0, 0, 0, 0.18);
+}
+
+.thread-gift .gift-text {
+    flex: 1 1 18rem;
+}
+
+.thread-gift .status {
+    margin-top: 0.5rem;
+    color: var(--teal-ink);
+    font-weight: 600;
+}
+
+
+/* ---------- Sound switch: fixed in the corner on every page ---------- */
+
+.sound-dock {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.45rem 0.6rem 0.45rem 0.45rem;
+    border-radius: 999px;
+    background: var(--indigo);
+    color: var(--paper);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+.sound-dock button {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.8rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--paper);
+    font: 600 0.8rem/1 'Manrope', sans-serif;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+}
+
+.sound-dock button[aria-pressed="true"] {
+    background: var(--saffron);
+    color: var(--indigo);
+}
+
+.sound-dock input[type="range"] {
+    width: 5.5rem;
+    accent-color: var(--saffron);
+}
+
+.sound-dock :focus-visible {
+    outline-color: var(--saffron);
+}
+
+.sound-dock .what {
+    max-width: 11rem;
+    font-size: 0.72rem;
+    line-height: 1.3;
+    opacity: 0.8;
+}
+
+
+/* ---------- Gate ---------- */
+
+.gate {
+    min-height: 100vh;
+    background: var(--night);
+    color: var(--paper);
+}
+
+.gate h1,
+.gate h2,
+.gate h3 {
+    color: var(--paper);
+}
+
+.gate .eyebrow {
+    color: var(--saffron);
+}
+
+.gate .doorway figcaption {
+    color: rgba(246, 239, 226, 0.7);
+}
+
+.how {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0;
+    list-style: none;
+    counter-reset: how;
+}
+
+.how li {
+    counter-increment: how;
+    display: flex;
+    gap: 0.8rem;
+}
+
+.how li::before {
+    content: counter(how);
+    flex: 0 0 1.8rem;
+    height: 1.8rem;
+    border: 1px solid var(--saffron);
+    border-radius: 50%;
+    color: var(--saffron);
+    font-size: 0.85rem;
+    line-height: 1.7rem;
+    text-align: center;
+}
+
+.settings {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 2.5rem;
+    padding: 1.5rem 0;
+    border-block: 1px solid rgba(224, 168, 58, 0.3);
+}
+
+.settings fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0;
+    border: 0;
+}
+
+.settings legend {
+    width: 100%;
+    margin-bottom: 0.5rem;
+    color: var(--saffron);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.gate .btn {
+    border-color: var(--paper);
+    background: transparent;
+    color: var(--paper);
+}
+
+.gate .btn:hover {
+    background: var(--paper);
+    color: var(--indigo);
+}
+
+.gate .btn[aria-pressed="true"],
+.gate .btn.go {
+    border-color: var(--saffron);
+    background: var(--saffron);
+    color: var(--indigo);
+}
+
+.gate :focus-visible {
+    outline-color: var(--saffron);
+}
+
+
+/* ---------- Courtyard: the floor plan is the menu ---------- */
+
+.courtyard-page {
+    background: var(--night);
+    color: var(--paper);
+}
+
+.courtyard-page .room-head {
+    min-height: auto;
+    padding-bottom: 1rem;
+}
+
+.courtyard-page h1,
+.courtyard-page h2 {
+    color: var(--paper);
+}
+
+.courtyard-page .eyebrow {
+    color: var(--saffron);
+}
+
+.courtyard-page :focus-visible {
+    outline-color: var(--saffron);
+}
+
+.plan {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-areas:
+        "loom dye table map"
+        "yard yard yard yard"
+        "began gate gate weave";
+    gap: 0;
+    max-width: 72rem;
+    margin: 1rem auto 0;
+    border: 6px solid var(--saffron);
+    background: var(--saffron);
+}
+
+.plan .r-loom { grid-area: loom; }
+.plan .r-dye { grid-area: dye; }
+.plan .r-table { grid-area: table; }
+.plan .r-map { grid-area: map; }
+.plan .r-began { grid-area: began; }
+.plan .r-gate { grid-area: gate; }
+.plan .r-weave { grid-area: weave; }
+
+.plan-room {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    min-height: 10rem;
+    margin: 3px;
+    padding: 1.2rem 1.3rem;
+    background: #221d40;
+    color: var(--paper);
+    text-decoration: none;
+    transition: background-color 0.4s;
+}
+
+.plan-room:hover {
+    background: #2e2858;
+}
+
+.plan-room .num {
+    color: var(--saffron);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.plan-room .name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.05;
+}
+
+.plan-room .note {
+    color: rgba(246, 239, 226, 0.75);
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+.plan-room .state {
+    margin-top: auto;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(246, 239, 226, 0.55);
+}
+
+/* a visited room glows like a lit window */
+.plan-room.visited {
+    background: #3a2f22;
+    box-shadow: inset 0 0 0 2px var(--saffron), inset 0 0 50px rgba(224, 168, 58, 0.35);
+}
+
+.plan-room.visited .state {
+    color: var(--saffron);
+}
+
+.plan-room .thread-mark {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 8px;
+    height: 3.5rem;
+    border-radius: 4px;
+    background: var(--thread, transparent);
+}
+
+.plan-yard {
+    grid-area: yard;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 15rem;
+    margin: 3px;
+    padding: 2rem;
+    background: radial-gradient(circle at 50% 50%, #2f2a52 0, #1b1736 70%);
+    text-align: center;
+}
+
+.plan-yard .tray-label {
+    color: var(--saffron);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.plan-room.r-gate {
+    background: #2b2546;
+}
+
+.plan-room.r-weave {
+    background: #331b2c;
+}
+
+/* ---------- Thread tray: the threads you carry ---------- */
+
+.tray {
+    display: flex;
+    justify-content: center;
+    gap: 0.9rem;
+    min-height: 6.5rem;
+    padding: 0;
+    list-style: none;
+}
+
+.tray li {
+    width: 12px;
+    height: 6.5rem;
+    border-radius: 6px;
+    background: var(--c);
+    box-shadow: inset -3px 0 0 rgba(0, 0, 0, 0.2);
+}
+
+.tray li.empty {
+    background: transparent;
+    border: 1px dashed rgba(246, 239, 226, 0.35);
+}
+
+
+/* ---------- Loom Room: one textile per screen, like a gallery ---------- */
+
+.gallery {
+    scroll-snap-type: y proximity;
+}
+
+.exhibit {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 3rem 6vw;
+    min-height: 100vh;
+    padding: 5rem max(6vw, (100% - 76rem) / 2);
+    scroll-snap-align: start;
+}
+
+.exhibit:nth-child(even) {
+    flex-direction: row-reverse;
+    background: #efe6d4;
+}
+
+.exhibit .object {
+    flex: 1 1 26rem;
+    display: flex;
+    justify-content: center;
+}
+
+.exhibit .object .zoom {
+    width: auto;
+    max-width: 100%;
+}
+
+.exhibit .object img {
+    width: auto;
+    max-width: 100%;
+    max-height: 78vh;
+    box-shadow: 0 30px 60px -30px rgba(31, 27, 61, 0.6);
+}
+
+/* the wall label: small, quiet, set apart */
+.wall-label {
+    flex: 0 1 20rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding-left: 1.5rem;
+    border-left: 1px solid var(--line);
+}
+
+.wall-label .count {
+    color: var(--muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+}
+
+.wall-label dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.2rem 1rem;
+    font-size: 0.9rem;
+}
+
+.wall-label dt {
+    color: var(--muted);
+}
+
+.wall-label dd {
+    margin: 0;
+}
+
+.trust {
+    align-self: flex-start;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--teal-ink);
+    border-radius: 999px;
+    color: var(--teal-ink);
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.next-exhibit {
+    align-self: flex-start;
+    color: var(--indigo);
+    font-weight: 600;
+    text-decoration-color: var(--saffron);
+    text-underline-offset: 0.35em;
+}
+
+/* ---------- Ask the apprentice ---------- */
+
+.ask {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.5rem;
+    align-items: flex-start;
+}
+
+.ask .question {
+    flex: 1 1 22rem;
+}
+
+.ask .reply {
+    flex: 1 1 18rem;
+    padding: 1.5rem 1.75rem;
+    border-radius: 4px;
+    background: var(--indigo);
+    color: var(--paper);
+}
+
+.reply-from {
+    color: var(--saffron);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.choices {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-top: 1rem;
+    padding: 0;
+    border: 0;
+}
+
+.choices label {
+    display: flex;
+    gap: 0.8rem;
+    padding: 0.9rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: #fff;
+    cursor: pointer;
+}
+
+.choices label:has(input:checked) {
+    border-color: var(--madder);
+    box-shadow: inset 4px 0 0 var(--madder);
+}
+
+.choices input {
+    accent-color: var(--madder);
+    margin-top: 0.35rem;
+}
+
+/* only the reply that matches the chosen answer is shown */
+.reply [data-for] {
+    display: none;
+}
+
+.ask:has(#a-credit:checked) [data-for="credit"],
+.ask:has(#a-people:checked) [data-for="people"],
+.ask:has(#a-family:checked) [data-for="family"] {
+    display: block;
+}
+
+
+/* ---------- Dyers' Yard and Weaving Room: a canvas with controls ---------- */
+
+.workbench {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.5rem;
+    align-items: flex-start;
+}
+
+.canvas-wrap {
+    flex: 1 1 26rem;
+    min-width: 0;
+}
+
+.canvas-wrap canvas {
+    display: block;
+    width: 100% !important;
+    height: auto !important;
+    border-radius: 4px;
+    box-shadow: var(--shadow-card);
+}
+
+.controls {
+    flex: 0 1 22rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.controls fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0;
+    border: 0;
+}
+
+.controls legend,
+.controls .label {
+    width: 100%;
+    margin-bottom: 0.4rem;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.dye-choice {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.55rem 0.9rem 0.55rem 0.55rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ink);
+    font: 600 0.9rem/1 'Manrope', sans-serif;
+    cursor: pointer;
+}
+
+.dye-choice .dot {
+    width: 1.3rem;
+    height: 1.3rem;
+    border-radius: 50%;
+    background: var(--c);
+}
+
+.dye-choice[aria-pressed="true"] {
+    border-color: var(--indigo);
+    box-shadow: inset 0 0 0 1px var(--indigo);
+}
+
+.fact {
+    padding: 1rem 1.2rem;
+    border-left: 3px solid var(--saffron);
+    background: #fff;
+    font-size: 0.95rem;
+}
+
+.order {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0;
+    list-style: none;
+}
+
+.order li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.4rem 0.5rem;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: #fff;
+    font-size: 0.9rem;
+}
+
+.order .c {
+    width: 10px;
+    height: 1.8rem;
+    border-radius: 5px;
+    background: var(--c);
+}
+
+.order .from {
+    flex: 1;
+}
+
+.order button {
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--paper);
+    cursor: pointer;
+}
+
+.order button:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.field input[type="text"],
+.field select {
+    padding: 0.7rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: #fff;
+    font: 400 1rem 'Manrope', sans-serif;
+}
+
+.field input[type="range"] {
+    accent-color: var(--madder);
+}
+
+
+/* ---------- Dasturxon: seats around one table, one story at a time ---------- */
+
+.table-scene {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+
+.long-table {
+    position: relative;
+    width: min(100%, 46rem);
+    padding: 3.5rem 2rem;
+    border-radius: 6px;
+    background:
+        repeating-linear-gradient(90deg, rgba(158, 31, 61, 0.12) 0 18px, transparent 18px 36px),
+        #f0dcc0;
+    box-shadow: var(--shadow-card);
+}
+
+.seats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.seat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    width: 10rem;
+    padding: 1rem 0.75rem;
+    border: 2px solid transparent;
+    border-radius: 50% 50% 8px 8px;
+    background: var(--paper);
+    color: var(--indigo);
+    font: 600 0.9rem/1.3 'Manrope', sans-serif;
+    cursor: pointer;
+}
+
+.seat .plate {
+    width: 3.2rem;
+    height: 3.2rem;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff 0 40%, var(--c) 41% 62%, #fff 63%);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+.seat[aria-pressed="true"] {
+    border-color: var(--madder);
+}
+
+.story {
+    width: min(100%, 40rem);
+}
+
+.story blockquote {
+    margin: 1rem 0;
+    padding: 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.45rem, 3vw, 2rem);
+    font-style: italic;
+    line-height: 1.35;
+}
+
+.story .teller {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.lang-switch {
+    display: flex;
+    gap: 0.5rem;
+}
+
+
+/* ---------- Map Room ---------- */
+
+.map-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+.map-svg {
+    flex: 1 1 36rem;
+    min-width: 0;
+    border-radius: 4px;
+    background: #ece2cc;
+    box-shadow: var(--shadow-card);
+}
+
+.map-svg svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.map-svg .route-line {
+    fill: none;
+    stroke: var(--madder);
+    stroke-width: 3;
+    stroke-dasharray: 2 7;
+    stroke-linecap: round;
+}
+
+.map-svg .walked {
+    fill: none;
+    stroke: var(--madder);
+    stroke-width: 4;
+}
+
+.map-svg .city {
+    cursor: pointer;
+}
+
+.map-svg .city circle {
+    fill: var(--paper);
+    stroke: var(--indigo);
+    stroke-width: 3;
+    transition: r 0.2s;
+}
+
+.map-svg .city text {
+    fill: var(--indigo);
+    font: 600 15px 'Manrope', sans-serif;
+}
+
+.map-svg .city:hover circle,
+.map-svg .city:focus-visible circle,
+.map-svg .city[aria-pressed="true"] circle {
+    fill: var(--saffron);
+    r: 11;
+}
+
+.map-svg .city:focus-visible {
+    outline: none;
+}
+
+.map-svg .city:focus-visible circle {
+    stroke: var(--madder);
+    stroke-width: 4;
+}
+
+.map-svg .sea {
+    fill: #c9d8d4;
+}
+
+.map-svg .range {
+    fill: none;
+    stroke: rgba(93, 84, 104, 0.45);
+    stroke-width: 1.5;
+}
+
+.map-svg .geo {
+    fill: rgba(93, 84, 104, 0.8);
+    font: italic 14px 'Cormorant Garamond', serif;
+}
+
+.city-panel {
+    flex: 1 1 18rem;
+    padding: 1.5rem 1.75rem;
+    border-top: 4px solid var(--madder);
+    background: #fff;
+    box-shadow: var(--shadow-card);
+}
+
+.city-panel h3 {
+    margin: 0.3rem 0 0.6rem;
+}
+
+.city-panel .then {
+    margin-top: 0.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+
+/* ---------- Footer ---------- */
+
+.site-foot {
+    padding: 3rem max(6vw, (100% - 64rem) / 2) 6rem;
+    background: var(--indigo);
+    color: rgba(246, 239, 226, 0.8);
+    font-size: 0.85rem;
+}
+
+.site-foot a {
+    color: var(--saffron);
+}
+
+.site-foot p + p {
+    margin-top: 0.4rem;
+}
+
+.gate .site-foot,
+.courtyard-page .site-foot {
+    background: #0e0c1e;
+}
+
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 760px) {
+    body {
+        padding-left: 12px;
+    }
+
+    .room-head {
+        min-height: auto;
+        padding-top: 3rem;
+    }
+
+    .plan {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+            "loom dye"
+            "table map"
+            "yard yard"
+            "began weave"
+            "gate gate";
+    }
+
+    .plan-room {
+        min-height: 8rem;
+    }
+
+    .exhibit,
+    .exhibit:nth-child(even) {
+        flex-direction: column;
+        min-height: auto;
+        padding-block: 3.5rem;
+    }
+
+    .wall-label {
+        padding-left: 0;
+        border-left: 0;
+        border-top: 1px solid var(--line);
+        padding-top: 1rem;
+    }
+
+    .thread-gift {
+        padding: 1.5rem;
+    }
+
+    .sound-dock .what {
+        display: none;
+    }
+
+    .sound-dock input[type="range"] {
+        width: 4rem;
+    }
+}
+
+.fact a,
+.thread-gift a {
+    color: var(--madder);
+}

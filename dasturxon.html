@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Dasturxon · Caravanserai 2040</title>
+    <link rel="stylesheet" href="css/shared.css">
+    <link rel="stylesheet" href="css/rooms.css">
+    <script src="js/threads.js"></script>
+    <script src="js/sound.js" defer></script>
+    <script src="js/dasturxon.js" defer></script>
+</head>
+
+<body data-sound="table">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <nav class="route" aria-label="Rooms of the Caravanserai">
+        <a class="route-name" href="index.html">Caravanserai<span>2040</span></a>
+        <ol>
+            <li><a href="index.html"><span class="bi" lang="en">Gate</span><span class="bi" lang="uz">Darvoza</span></a></li>
+            <li><a href="courtyard.html"><span class="bi" lang="en">Courtyard</span><span class="bi" lang="uz">Hovli</span></a></li>
+            <li><a href="loom.html"><span class="bi" lang="en">Loom</span><span class="bi" lang="uz">To‘quv</span></a></li>
+            <li><a href="dye.html"><span class="bi" lang="en">Dye</span><span class="bi" lang="uz">Bo‘yoq</span></a></li>
+            <li><a href="dasturxon.html" aria-current="page">Dasturxon</a></li>
+            <li><a href="map.html"><span class="bi" lang="en">Map</span><span class="bi" lang="uz">Xarita</span></a></li>
+            <li><a href="weave.html"><span class="bi" lang="en">Weave</span><span class="bi" lang="uz">To‘qish</span></a></li>
+            <li><a href="vision.html"><span class="bi" lang="en">Where it began</span><span class="bi" lang="uz">Boshlanishi</span></a></li>
+        </ol>
+    </nav>
+
+    <main id="main">
+        <section class="room" aria-labelledby="t-title">
+            <p class="eyebrow"><span class="bi" lang="en">Room III</span><span class="bi" lang="uz">III xona</span></p>
+            <h1 id="t-title">Dasturxon</h1>
+            <p class="section-intro bi" lang="en">The long tablecloth is never cleared. Guests sit down, and someone always has a story. The apprentice writes each one down in the teller’s own words and puts their name on it. Choose a seat.</p>
+            <p class="section-intro bi" lang="uz">Uzun dasturxon hech qachon yig‘ilmaydi. Mehmonlar o‘tiradi, kimdadir doim hikoya bor. Shogird har birini so‘zlovchining o‘z so‘zlari bilan yozib, ismini qo‘yadi. Joy tanlang.</p>
+
+            <div class="table-scene">
+                <div class="long-table">
+                    <div class="seats" role="group" aria-label="Seats at the table">
+                        <button class="seat" type="button" data-story="s1" aria-pressed="false" style="--c:#9e1f3d"><span class="plate" aria-hidden="true"></span>Mohira-opa</button>
+                        <button class="seat" type="button" data-story="s2" aria-pressed="false" style="--c:#e0a83a"><span class="plate" aria-hidden="true"></span>Bahodir-aka</button>
+                        <button class="seat" type="button" data-story="s3" aria-pressed="false" style="--c:#2f8f9d"><span class="plate" aria-hidden="true"></span>Nodira</button>
+                    </div>
+                </div>
+
+                <div class="story" aria-live="polite">
+                    <p class="small" id="hint"><span class="bi" lang="en">Nobody is speaking yet.</span><span class="bi" lang="uz">Hali hech kim gapirmayapti.</span></p>
+
+                    <article id="s1" hidden>
+                        <h2><span class="bi" lang="en">The first loom</span><span class="bi" lang="uz">Birinchi dastgoh</span></h2>
+                        <blockquote>
+                            <p class="bi" lang="en">My mother tied the threads before I was born, and I learned to dye them before I learned to write. When the apprentice first asked to learn our patterns, I told it: learn the eye, but never the wedding pattern. It listened. Now my granddaughter weaves both, and the apprentice still asks before it looks.</p>
+                            <p class="bi" lang="uz">Onam iplarni men tug‘ilmasimdan oldin bog‘lagan, men esa ularni bo‘yashni yozishdan oldin o‘rganganman. Shogird ilk bor naqshlarimizni o‘rganishga ruxsat so‘raganida, unga dedim: ko‘z naqshini o‘rgan, lekin to‘y naqshini hech qachon o‘rganma. U gapimga quloq soldi. Endi nevaram ikkalasini ham to‘qiydi, shogird esa hali ham qarashdan oldin ruxsat so‘raydi.</p>
+                        </blockquote>
+                        <p class="teller"><span class="bi" lang="en">Told by Mohira-opa, 81, weaver, Margilan</span><span class="bi" lang="uz">Hikoya qildi: Mohira opa, 81 yosh, to‘quvchi, Marg‘ilon</span></p>
+                    </article>
+
+                    <article id="s2" hidden>
+                        <h2><span class="bi" lang="en">Bread for the road</span><span class="bi" lang="uz">Yo‘l uchun non</span></h2>
+                        <blockquote>
+                            <p class="bi" lang="en">Every traveler who comes through the gate is given bread first. We do not ask for their name, their country or their password. Online it is the same: you can sit at the table and listen before anyone knows who you are. A guest who is trusted stays longer.</p>
+                            <p class="bi" lang="uz">Darvozadan kirgan har bir yo‘lovchiga avval non beriladi. Biz undan ismini, qaysi yurtdan ekanini yoki parolini so‘ramaymiz. Internetda ham shunday: hech kim kimligingizni bilmasdan turib, dasturxonga o‘tirib tinglashingiz mumkin. Ishonilgan mehmon ko‘proq qoladi.</p>
+                        </blockquote>
+                        <p class="teller"><span class="bi" lang="en">Told by Bahodir-aka, baker, Bukhara</span><span class="bi" lang="uz">Hikoya qildi: Bahodir aka, novvoy, Buxoro</span></p>
+                    </article>
+
+                    <article id="s3" hidden>
+                        <h2><span class="bi" lang="en">A letter from Kunshan</span><span class="bi" lang="uz">Kunshandan maktub</span></h2>
+                        <blockquote>
+                            <p class="bi" lang="en">On Friday nights I join the table from my dorm, thousands of kilometers from home. The old men from our street tell the same stories every week, and every week the apprentice writes them down the same way: in their words, not its own. When I come home, the stories will be waiting, with their names on them.</p>
+                            <p class="bi" lang="uz">Juma oqshomlari men uydan minglab kilometr uzoqdagi yotoqxonamdan dasturxonga qo‘shilaman. Mahallamizdagi otaxonlar har hafta bir xil hikoyalarni aytadi, shogird esa ularni har hafta bir xil yozib oladi: o‘z so‘zlari bilan emas, ularning so‘zlari bilan. Uyga qaytganimda hikoyalar meni ularning ismlari bilan kutib turadi.</p>
+                        </blockquote>
+                        <p class="teller"><span class="bi" lang="en">Told by Nodira, student, Kunshan</span><span class="bi" lang="uz">Hikoya qildi: Nodira, talaba, Kunshan</span></p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <aside class="thread-gift" data-room="table" data-color="#e0a83a" style="--thread:#e0a83a">
+        <span class="swatch" aria-hidden="true"></span>
+        <div class="gift-text">
+            <h2><span class="bi" lang="en">A saffron thread</span><span class="bi" lang="uz">Za’faron ip</span></h2>
+            <p><span class="bi" lang="en">The color of bread crust and tea. Take it with you.</span><span class="bi" lang="uz">Non qobig‘i va choy rangi. Uni oling.</span></p>
+            <p class="status" hidden role="status"><span class="bi" lang="en">In your bag. Back to the <a href="courtyard.html">courtyard</a>.</span><span class="bi" lang="uz">Xaltangizda. <a href="courtyard.html">Hovliga</a> qayting.</span></p>
+        </div>
+        <button class="btn" type="button" data-take><span class="bi" lang="en">Take the thread</span><span class="bi" lang="uz">Ipni olish</span></button>
+    </aside>
+
+    <footer class="site-foot">
+        <p><strong>Caravanserai 2040: A Night of Many Doors</strong> · a non-linear story by Dovudxon Tojiyev · MEDIART 213, Fall 2026.</p>
+        <p>The people in this future are imagined. The photographs and textiles are real; every source is listed in <a href="vision.html#credits">Where it began</a>.</p>
+    </footer>
+</body>
+
+</html>

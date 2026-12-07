@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Dyers’ Yard · Caravanserai 2040</title>
+    <link rel="stylesheet" href="css/shared.css">
+    <link rel="stylesheet" href="css/rooms.css">
+    <script src="js/threads.js"></script>
+    <script src="js/sound.js" defer></script>
+    <script src="vendor/p5.min.js" defer></script>
+    <script src="js/dye.js" defer></script>
+</head>
+
+<body data-sound="dye">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <nav class="route" aria-label="Rooms of the Caravanserai">
+        <a class="route-name" href="index.html">Caravanserai<span>2040</span></a>
+        <ol>
+            <li><a href="index.html"><span class="bi" lang="en">Gate</span><span class="bi" lang="uz">Darvoza</span></a></li>
+            <li><a href="courtyard.html"><span class="bi" lang="en">Courtyard</span><span class="bi" lang="uz">Hovli</span></a></li>
+            <li><a href="loom.html"><span class="bi" lang="en">Loom</span><span class="bi" lang="uz">To‘quv</span></a></li>
+            <li><a href="dye.html" aria-current="page"><span class="bi" lang="en">Dye</span><span class="bi" lang="uz">Bo‘yoq</span></a></li>
+            <li><a href="dasturxon.html">Dasturxon</a></li>
+            <li><a href="map.html"><span class="bi" lang="en">Map</span><span class="bi" lang="uz">Xarita</span></a></li>
+            <li><a href="weave.html"><span class="bi" lang="en">Weave</span><span class="bi" lang="uz">To‘qish</span></a></li>
+            <li><a href="vision.html"><span class="bi" lang="en">Where it began</span><span class="bi" lang="uz">Boshlanishi</span></a></li>
+        </ol>
+    </nav>
+
+    <main id="main">
+        <section class="room" aria-labelledby="dye-title">
+            <p class="eyebrow"><span class="bi" lang="en">Room II</span><span class="bi" lang="uz">II xona</span></p>
+            <h1 id="dye-title"><span class="bi" lang="en">The Dyers’ Yard</span><span class="bi" lang="uz">Bo‘yoqchilar hovlisi</span></h1>
+            <p class="section-intro bi" lang="en">Before a pattern is woven, the threads are dyed. The colors on the old robes came from roots, shells and peel. Pick a pot and dip your thread. Dip it more than once and the color gets deeper.</p>
+            <p class="section-intro bi" lang="uz">Naqsh to‘qilishidan oldin iplar bo‘yaladi. Eski choponlardagi ranglar ildiz, po‘choq va qobiqdan olingan. Qozonni tanlang va ipingizni botiring. Ko‘proq botirsangiz, rang quyuqlashadi.</p>
+
+            <div class="workbench">
+                <div class="canvas-wrap" id="dye-canvas"></div>
+                <div class="controls">
+                    <fieldset>
+                        <legend><span class="bi" lang="en">Dye pot</span><span class="bi" lang="uz">Bo‘yoq qozoni</span></legend>
+                        <button class="dye-choice" type="button" data-dye="madder" aria-pressed="true" style="--c:#9e1f3d"><span class="dot"></span><span class="bi" lang="en">Madder root</span><span class="bi" lang="uz">Ro‘yan ildizi</span></button>
+                        <button class="dye-choice" type="button" data-dye="indigo" aria-pressed="false" style="--c:#2b3a7a"><span class="dot"></span>Indigo</button>
+                        <button class="dye-choice" type="button" data-dye="pomegranate" aria-pressed="false" style="--c:#c99a2e"><span class="dot"></span><span class="bi" lang="en">Pomegranate peel</span><span class="bi" lang="uz">Anor po‘chog‘i</span></button>
+                        <button class="dye-choice" type="button" data-dye="walnut" aria-pressed="false" style="--c:#5a3b22"><span class="dot"></span><span class="bi" lang="en">Walnut husk</span><span class="bi" lang="uz">Yong‘oq po‘chog‘i</span></button>
+                    </fieldset>
+                    <div class="btn-row">
+                        <button class="btn" type="button" id="dip"><span class="bi" lang="en">Dip the thread</span><span class="bi" lang="uz">Ipni botirish</span></button>
+                        <button class="btn ghost" type="button" id="fresh"><span class="bi" lang="en">Start with a white thread</span><span class="bi" lang="uz">Oq ipdan boshlash</span></button>
+                    </div>
+                    <p class="fact" id="fact" aria-live="polite"></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <aside class="thread-gift" data-room="dye" data-color="" style="--thread:#f6efe2">
+        <span class="swatch" aria-hidden="true"></span>
+        <div class="gift-text">
+            <h2><span class="bi" lang="en">The thread you dyed</span><span class="bi" lang="uz">Siz bo‘yagan ip</span></h2>
+            <p><span class="bi" lang="en">Dip it at least once, then take it.</span><span class="bi" lang="uz">Kamida bir marta botiring, keyin oling.</span></p>
+            <p class="status" hidden role="status"><span class="bi" lang="en">In your bag. Back to the <a href="courtyard.html">courtyard</a>.</span><span class="bi" lang="uz">Xaltangizda. <a href="courtyard.html">Hovliga</a> qayting.</span></p>
+        </div>
+        <button class="btn" type="button" data-take disabled><span class="bi" lang="en">Take the thread</span><span class="bi" lang="uz">Ipni olish</span></button>
+    </aside>
+
+    <footer class="site-foot">
+        <p><strong>Caravanserai 2040: A Night of Many Doors</strong> · a non-linear story by Dovudxon Tojiyev · MEDIART 213, Fall 2026.</p>
+        <p>The people in this future are imagined. The photographs and textiles are real; every source is listed in <a href="vision.html#credits">Where it began</a>.</p>
+    </footer>
+</body>
+
+</html>

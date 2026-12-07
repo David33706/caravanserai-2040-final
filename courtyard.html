@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Courtyard · Caravanserai 2040</title>
+    <link rel="stylesheet" href="css/shared.css">
+    <link rel="stylesheet" href="css/rooms.css">
+    <script src="js/threads.js"></script>
+    <script src="js/sound.js" defer></script>
+    <script src="js/courtyard.js" defer></script>
+</head>
+
+<body class="courtyard-page" data-sound="courtyard">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <nav class="route" aria-label="Rooms of the Caravanserai">
+        <a class="route-name" href="index.html">Caravanserai<span>2040</span></a>
+        <ol>
+            <li><a href="index.html"><span class="bi" lang="en">Gate</span><span class="bi" lang="uz">Darvoza</span></a></li>
+            <li><a href="courtyard.html" aria-current="page"><span class="bi" lang="en">Courtyard</span><span class="bi" lang="uz">Hovli</span></a></li>
+            <li><a href="loom.html"><span class="bi" lang="en">Loom</span><span class="bi" lang="uz">To‘quv</span></a></li>
+            <li><a href="dye.html"><span class="bi" lang="en">Dye</span><span class="bi" lang="uz">Bo‘yoq</span></a></li>
+            <li><a href="dasturxon.html">Dasturxon</a></li>
+            <li><a href="map.html"><span class="bi" lang="en">Map</span><span class="bi" lang="uz">Xarita</span></a></li>
+            <li><a href="weave.html"><span class="bi" lang="en">Weave</span><span class="bi" lang="uz">To‘qish</span></a></li>
+            <li><a href="vision.html"><span class="bi" lang="en">Where it began</span><span class="bi" lang="uz">Boshlanishi</span></a></li>
+        </ol>
+    </nav>
+
+    <header class="room-head">
+        <div class="text">
+            <p class="eyebrow"><span class="bi" lang="en">The courtyard</span><span class="bi" lang="uz">Hovli</span></p>
+            <h1><span class="bi" lang="en">Pick a door</span><span class="bi" lang="uz">Eshikni tanlang</span></h1>
+            <p class="lede bi" lang="en">This is the inn seen from above. Lit windows are rooms you have already been in. Go anywhere, in any order.</p>
+            <p class="lede bi" lang="uz">Bu saroyning yuqoridan ko‘rinishi. Yoritilgan derazalar siz kirgan xonalar. Istalgan tartibda yuring.</p>
+        </div>
+    </header>
+
+    <main id="main">
+        <nav class="plan" aria-label="Floor plan">
+            <a class="plan-room r-loom" href="loom.html" data-room="loom">
+                <span class="num">I</span>
+                <span class="name"><span class="bi" lang="en">Loom Room</span><span class="bi" lang="uz">To‘quv xonasi</span></span>
+                <span class="note"><span class="bi" lang="en">Old cloth, and a question for the apprentice</span><span class="bi" lang="uz">Eski matolar va shogirdga savol</span></span>
+                <span class="state"></span><span class="thread-mark" aria-hidden="true"></span>
+            </a>
+            <a class="plan-room r-dye" href="dye.html" data-room="dye">
+                <span class="num">II</span>
+                <span class="name"><span class="bi" lang="en">Dyers’ Yard</span><span class="bi" lang="uz">Bo‘yoqchilar hovlisi</span></span>
+                <span class="note"><span class="bi" lang="en">Dip a thread in madder or indigo</span><span class="bi" lang="uz">Ipni ro‘yan yoki indigoga botiring</span></span>
+                <span class="state"></span><span class="thread-mark" aria-hidden="true"></span>
+            </a>
+            <a class="plan-room r-table" href="dasturxon.html" data-room="table">
+                <span class="num">III</span>
+                <span class="name">Dasturxon</span>
+                <span class="note"><span class="bi" lang="en">Sit down and hear a story</span><span class="bi" lang="uz">O‘tiring va hikoya tinglang</span></span>
+                <span class="state"></span><span class="thread-mark" aria-hidden="true"></span>
+            </a>
+            <a class="plan-room r-map" href="map.html" data-room="map">
+                <span class="num">IV</span>
+                <span class="name"><span class="bi" lang="en">Map Room</span><span class="bi" lang="uz">Xarita xonasi</span></span>
+                <span class="note"><span class="bi" lang="en">The road from Istanbul to Kunshan</span><span class="bi" lang="uz">Istanbuldan Kunshangacha yo‘l</span></span>
+                <span class="state"></span><span class="thread-mark" aria-hidden="true"></span>
+            </a>
+
+            <div class="plan-yard">
+                <p class="tray-label"><span class="bi" lang="en">Threads you carry</span><span class="bi" lang="uz">Siz olib yurgan iplar</span></p>
+                <ul class="tray" aria-label="Threads collected"></ul>
+                <p class="small"><span class="bi" lang="en" id="count-en"></span><span class="bi" lang="uz" id="count-uz"></span></p>
+            </div>
+
+            <a class="plan-room r-began" href="vision.html" data-room="began">
+                <span class="num">V</span>
+                <span class="name"><span class="bi" lang="en">Where it began</span><span class="bi" lang="uz">Boshlanishi</span></span>
+                <span class="note"><span class="bi" lang="en">How 2040 got here, and the sources</span><span class="bi" lang="uz">2040-yilga qanday yetildi va manbalar</span></span>
+                <span class="state"></span><span class="thread-mark" aria-hidden="true"></span>
+            </a>
+            <a class="plan-room r-gate" href="index.html">
+                <span class="name"><span class="bi" lang="en">The gate</span><span class="bi" lang="uz">Darvoza</span></span>
+                <span class="note"><span class="bi" lang="en">Language and sound</span><span class="bi" lang="uz">Til va ovoz</span></span>
+            </a>
+            <a class="plan-room r-weave" href="weave.html">
+                <span class="name"><span class="bi" lang="en">Weaving Room</span><span class="bi" lang="uz">To‘qish xonasi</span></span>
+                <span class="note"><span class="bi" lang="en">Weave your threads into a pattern and sign it</span><span class="bi" lang="uz">Iplaringizdan naqsh to‘qing va imzo qo‘ying</span></span>
+            </a>
+        </nav>
+    </main>
+
+    <footer class="site-foot">
+        <p><strong>Caravanserai 2040: A Night of Many Doors</strong> · a non-linear story by Dovudxon Tojiyev · MEDIART 213, Fall 2026.</p>
+        <p>The people in this future are imagined. The photographs and textiles are real; every source is listed in <a href="vision.html#credits">Where it began</a>.</p>
+    </footer>
+</body>
+
+</html>

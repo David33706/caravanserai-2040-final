@@ -1,0 +1,471 @@
+@import url("fonts.css");
+
+/* ---------------------------------------------------------------
+   SHARED STYLES: used by every page of the site.
+
+   FONTS (loaded by the @import above from css/fonts.css)
+   Two Google Fonts, stored inside this project. Refer to each by
+   its family name, in quotes, followed by a fallback in case the
+   font does not load:
+     font-family: 'Cormorant Garamond', serif;   -> headings
+     font-family: 'Manrope', sans-serif;         -> body text
+   --------------------------------------------------------------- */
+
+/* Colors sampled from the textiles and photographs */
+:root {
+    --paper: #f6efe2;      /* suzani cream */
+    --ink: #2a2233;        /* body text */
+    --muted: #5d5468;      /* captions */
+    --indigo: #1f1b3d;     /* ikat indigo */
+    --madder: #9e1f3d;     /* ikat magenta-red */
+    --saffron: #e0a83a;    /* ikat yellow */
+    --turquoise: #2f8f9d;  /* Samarkand tile */
+    --teal-ink: #1d5e67;   /* darker turquoise, readable as small text */
+    --gold-ink: #8a5a0a;   /* darker saffron, readable on cream */
+
+    --shadow-card: 0 18px 40px -24px rgba(31, 27, 61, 0.45);
+
+    /* lets the browser animate to "auto" heights (used by the accordion) */
+    interpolate-size: allow-keywords;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0px;
+}
+
+body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: 'Manrope', sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0px;
+}
+
+/* even line lengths in headings, no single word left alone on the last line */
+h1,
+h2,
+h3,
+summary {
+    text-wrap: balance;
+}
+
+p {
+    text-wrap: pretty;
+}
+
+
+/* ---------- Ikat silk ----------
+   Keeps the idea of "abr" (cloud): in real ikat each thread sits a little off
+   from the next and the dye bleeds along the thread. The SVGs draw exactly
+   that, so the edges look soft but stay sharp at any zoom.
+   Real ikat is woven in narrow vertical strips, so the silk runs down the page. */
+
+/* a vertical silk strip on the left edge of the screen */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 5;
+    width: 32px;
+    height: 100vh;
+    background: url("../assets/images/ikat-strip.svg") repeat-y center top / 100% auto;
+    pointer-events: none;
+}
+
+/* section break: a single ikat motif */
+hr {
+    height: 40px;
+    margin: 5rem 0;
+    border: 0;
+    background: url("../assets/images/ikat-eye.svg") no-repeat center / auto 100%;
+}
+
+
+/* ---------- Route: the menu that links every room ----------
+   Each page is a "station" on a thread, like stops on a caravan route. */
+
+.route {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 2rem;
+    padding: 1rem max(6vw, (100% - 72rem) / 2);    /* lines up with the page content on wide screens */
+    background-color: var(--indigo);
+    border-bottom: 1px solid rgba(224, 168, 58, 0.3);
+    view-transition-name: route;    /* stays still while the page changes */
+}
+
+.route-name {
+    color: var(--paper);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.route-name span {
+    margin-left: 0.4rem;
+    color: var(--saffron);
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.75rem;
+    font-style: normal;
+    letter-spacing: 0.2em;
+}
+
+/* margin-left: auto pushes the stations to the right edge */
+.route ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-left: auto;
+    padding: 0;
+    list-style: none;
+}
+
+.route li {
+    display: flex;
+    align-items: center;
+    padding: 0;
+    line-height: 1.7;
+}
+
+/* the dashed thread between two stations */
+.route li + li::before {
+    content: "";
+    width: 1.75rem;
+    margin: 0 0.5rem;
+    border-top: 1px dashed rgba(224, 168, 58, 0.6);
+}
+
+.route ol a {
+    padding: 0.35rem 0.15rem;
+    color: rgba(246, 239, 226, 0.8);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.route ol a:hover,
+.route ol a[aria-current="page"] {
+    color: var(--saffron);
+}
+
+.route ol a[aria-current="page"] {
+    border-bottom: 2px solid var(--saffron);
+}
+
+
+/* ---------- Doorway link to the next room ----------
+   An arch-shaped link at the end of each page, like walking through a door. */
+
+.next-door {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    padding: 2rem 6vw 5rem;
+}
+
+.next-door a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    width: min(100%, 22rem);
+    padding: 3.5rem 2rem 2rem;
+    border: 2px solid transparent;
+    border-radius: 11rem 11rem 0 0;
+    background-color: var(--indigo);
+    color: var(--paper);
+    text-align: center;
+    text-decoration: none;
+    transition: translate 0.3s ease, border-color 0.3s ease;
+}
+
+.next-door a:hover {
+    translate: 0 -0.4rem;
+    border-color: var(--saffron);
+}
+
+.next-label {
+    color: var(--saffron);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+}
+
+.next-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.9rem;
+    font-style: italic;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.next-sub {
+    color: rgba(246, 239, 226, 0.75);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+
+/* ---------- Clickable images ---------- */
+
+/* the button around each image: looks like the image, behaves like a button */
+.zoom {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    overflow: hidden;
+    cursor: zoom-in;
+}
+
+.zoom img {
+    transition: transform 0.6s ease;
+}
+
+.zoom:hover img,
+.zoom:focus-visible img {
+    transform: scale(1.03);
+}
+
+/* small "enlarge" badge that appears on hover */
+.zoom::after {
+    content: "⤢";
+    position: absolute;
+    right: 0.6rem;
+    bottom: 0.6rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 50%;
+    background-color: rgba(31, 27, 61, 0.8);
+    color: var(--paper);
+    font-size: 1.1rem;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.zoom:hover::after,
+.zoom:focus-visible::after {
+    opacity: 1;
+}
+
+
+/* ---------- Full-screen image viewer (popover) ---------- */
+
+.lightbox {
+    max-width: 94vw;
+    margin: auto;          /* centers it; the "* { margin: 0 }" rule above would pin it to the corner */
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--paper);
+    overflow: visible;
+    opacity: 1;
+    scale: 1;
+    transition: opacity 0.3s, scale 0.3s, overlay 0.3s allow-discrete, display 0.3s allow-discrete;
+}
+
+/* fade and grow in when opened, fade out when closed */
+.lightbox:not(:popover-open) {
+    opacity: 0;
+    scale: 0.96;
+}
+
+@starting-style {
+    .lightbox:popover-open {
+        opacity: 0;
+        scale: 0.96;
+    }
+}
+
+.lightbox::backdrop {
+    background-color: rgba(20, 17, 40, 0.9);
+}
+
+.lightbox img {
+    width: auto;
+    max-width: 94vw;
+    max-height: 84vh;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox p {
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 0;
+    border-radius: 50%;
+    background-color: var(--indigo);
+    color: var(--paper);
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.close:hover {
+    background-color: var(--madder);
+}
+
+
+/* ---------- Keyboard and screen-reader helpers ---------- */
+
+/* visible outline only when moving with the keyboard */
+:focus-visible {
+    outline: 3px solid var(--turquoise);
+    outline-offset: 4px;
+}
+
+/* on dark backgrounds the outline is saffron */
+header :focus-visible,
+footer :focus-visible,
+.route :focus-visible,
+.lightbox :focus-visible {
+    outline-color: var(--saffron);
+}
+
+/* the arch doors are dark but sit on the cream page, so their outline must show on cream */
+.next-door :focus-visible {
+    outline-color: var(--madder);
+}
+
+/* hidden off-screen until a keyboard user presses Tab */
+.skip-link {
+    position: absolute;
+    top: -4rem;
+    left: 1rem;
+    z-index: 10;
+    padding: 0.6rem 1rem;
+    background-color: var(--saffron);
+    color: var(--indigo);
+    font-weight: 600;
+    transition: top 0.2s;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+/* read aloud by screen readers, invisible on screen */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+
+/* ---------- Page transitions ----------
+   Moving between pages, the arched doorway of one room grows into the
+   doorway of the next (Chrome, Edge, Safari). Other browsers simply open
+   the page. Turned off for readers who ask for reduced motion. */
+
+@view-transition {
+    navigation: auto;
+}
+
+.doorway img {
+    view-transition-name: doorway;
+}
+
+::view-transition-group(doorway) {
+    animation-duration: 0.7s;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* keep the photo's proportions while the arch changes shape */
+::view-transition-old(doorway),
+::view-transition-new(doorway) {
+    height: 100%;
+    object-fit: cover;
+}
+
+/* readers who ask their system for less motion get none at all:
+   no page transition, no hover movement, no fades */
+@media (prefers-reduced-motion: reduce) {
+    @view-transition {
+        navigation: none;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* ---------- Scroll animation for the silk strip ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+    /* the silk strip unrolls downward as you read, reaching the bottom at the end of the page */
+    @supports (animation-timeline: scroll()) {
+        body::before {
+            animation: unroll linear both;
+            animation-timeline: scroll(root);
+        }
+    }
+}
+
+@keyframes unroll {
+    from {
+        clip-path: inset(0 0 88% 0);
+    }
+
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+
+/* ---------- Phones and narrow windows ---------- */
+
+@media (max-width: 760px) {
+    hr {
+        margin: 3.5rem 0;
+    }
+
+    /* thinner strip so it fits inside the phone's side margin */
+    body::before {
+        width: 12px;
+    }
+
+    /* the menu wraps onto two lines, so drop the dashed thread and use plain spacing */
+    .route ol {
+        gap: 0.25rem 1.25rem;
+    }
+
+    .route li + li::before {
+        display: none;
+    }
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Weaving Room · Caravanserai 2040</title>
+    <link rel="stylesheet" href="css/shared.css">
+    <link rel="stylesheet" href="css/rooms.css">
+    <script src="js/threads.js"></script>
+    <script src="js/sound.js" defer></script>
+    <script src="vendor/p5.min.js" defer></script>
+    <script src="js/weave.js" defer></script>
+</head>
+
+<body data-sound="weave">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <nav class="route" aria-label="Rooms of the Caravanserai">
+        <a class="route-name" href="index.html">Caravanserai<span>2040</span></a>
+        <ol>
+            <li><a href="index.html"><span class="bi" lang="en">Gate</span><span class="bi" lang="uz">Darvoza</span></a></li>
+            <li><a href="courtyard.html"><span class="bi" lang="en">Courtyard</span><span class="bi" lang="uz">Hovli</span></a></li>
+            <li><a href="loom.html"><span class="bi" lang="en">Loom</span><span class="bi" lang="uz">To‘quv</span></a></li>
+            <li><a href="dye.html"><span class="bi" lang="en">Dye</span><span class="bi" lang="uz">Bo‘yoq</span></a></li>
+            <li><a href="dasturxon.html">Dasturxon</a></li>
+            <li><a href="map.html"><span class="bi" lang="en">Map</span><span class="bi" lang="uz">Xarita</span></a></li>
+            <li><a href="weave.html" aria-current="page"><span class="bi" lang="en">Weave</span><span class="bi" lang="uz">To‘qish</span></a></li>
+            <li><a href="vision.html"><span class="bi" lang="en">Where it began</span><span class="bi" lang="uz">Boshlanishi</span></a></li>
+        </ol>
+    </nav>
+
+    <main id="main">
+        <section class="room" aria-labelledby="w-title">
+            <p class="eyebrow"><span class="bi" lang="en">The last room</span><span class="bi" lang="uz">So‘nggi xona</span></p>
+            <h1 id="w-title"><span class="bi" lang="en">The Weaving Room</span><span class="bi" lang="uz">To‘qish xonasi</span></h1>
+            <p class="section-intro bi" lang="en">Your threads are on the loom in the order you collected them. Change the motif, change the order, then sign it. The house rule applies to you too: whatever you make carries your name and the names of the rooms that gave you each thread.</p>
+            <p class="section-intro bi" lang="uz">Iplaringiz dastgohda siz yig‘gan tartibda turibdi. Naqshni, tartibni o‘zgartiring va imzo qo‘ying. Uy qoidasi sizga ham tegishli: yaratgan narsangizda ismingiz va har bir ipni bergan xonalar nomi turadi.</p>
+            <p class="fact" id="few" hidden><span class="bi" lang="en">You have fewer than two threads, so the loom is using house colors. Visit the <a href="courtyard.html">courtyard</a> to collect your own.</span><span class="bi" lang="uz">Sizda ikkitadan kam ip bor, shuning uchun dastgoh uy ranglaridan foydalanmoqda. O‘z iplaringizni yig‘ish uchun <a href="courtyard.html">hovliga</a> boring.</span></p>
+
+            <div class="workbench">
+                <div class="canvas-wrap" id="weave-canvas"></div>
+                <div class="controls">
+                    <fieldset>
+                        <legend><span class="bi" lang="en">Motif</span><span class="bi" lang="uz">Naqsh</span></legend>
+                        <button class="btn" type="button" data-motif="eye" aria-pressed="true"><span class="bi" lang="en">Eye</span><span class="bi" lang="uz">Ko‘z</span></button>
+                        <button class="btn" type="button" data-motif="comb" aria-pressed="false"><span class="bi" lang="en">Comb</span><span class="bi" lang="uz">Taroq</span></button>
+                        <button class="btn" type="button" data-motif="almond" aria-pressed="false"><span class="bi" lang="en">Almond</span><span class="bi" lang="uz">Bodom</span></button>
+                    </fieldset>
+                    <div class="field">
+                        <label for="density"><span class="bi" lang="en">Density</span><span class="bi" lang="uz">Zichlik</span></label>
+                        <input id="density" type="range" min="3" max="9" step="1" value="5">
+                    </div>
+                    <div>
+                        <p class="label"><span class="bi" lang="en">Thread order</span><span class="bi" lang="uz">Iplar tartibi</span></p>
+                        <ol class="order" id="order"></ol>
+                    </div>
+                    <div class="field">
+                        <label for="maker"><span class="bi" lang="en">Your name</span><span class="bi" lang="uz">Ismingiz</span></label>
+                        <input id="maker" type="text" maxlength="30" autocomplete="off">
+                    </div>
+                    <div class="btn-row">
+                        <button class="btn" type="button" id="save"><span class="bi" lang="en">Download PNG</span><span class="bi" lang="uz">PNG yuklab olish</span></button>
+                        <button class="btn ghost" type="button" id="share"><span class="bi" lang="en">Copy link</span><span class="bi" lang="uz">Havolani nusxalash</span></button>
+                    </div>
+                    <p class="small" id="share-note" role="status"></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-foot">
+        <p><strong>Caravanserai 2040: A Night of Many Doors</strong> · a non-linear story by Dovudxon Tojiyev · MEDIART 213, Fall 2026.</p>
+        <p>The people in this future are imagined. The photographs and textiles are real; every source is listed in <a href="vision.html#credits">Where it began</a>.</p>
+    </footer>
+</body>
+
+</html>
